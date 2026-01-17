@@ -116,4 +116,8 @@ dependencies {
     } else {
         implementation jscFlavor
     }
+
+    // WebP Support
+    implementation "com.facebook.fresco:webpsupport:3.1.3"
+    implementation "com.facebook.fresco:animated-webp:3.1.3"
 }
