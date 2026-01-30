@@ -126,11 +126,13 @@ const styles = StyleSheet.create({
         right: 12,
         paddingHorizontal: 12,
         paddingVertical: 6,
-        backgroundColor: 'rgba(0, 0, 0, 0.6)',
+        backgroundColor: 'rgba(0, 0, 0, 0.35)', // Dark translucent layer behind white text
         borderRadius: 16,
+        borderWidth: 1,
+        borderColor: 'rgba(255, 255, 255, 0.1)',
     },
     paginationText: {
-        color: '#ffffff',
+        color: '#ffffff', // White text again
         fontSize: 13,
         fontWeight: '600',
     },
