@@ -112,12 +112,15 @@ const ZoomableImage = ({ source, resizeMode = 'contain' }: ZoomableImageProps) =
         Gesture.Simultaneous(pinch, pan)
     );
 
+    const containerStyle = React.useMemo(() => [styles.container, { width, height }], [width, height]);
+    const imageStaticStyle = React.useMemo(() => [styles.image, { width }], [width]);
+
     return (
         <GestureDetector gesture={composed}>
-            <Animated.View style={[styles.container, { width, height }]}>
+            <Animated.View style={containerStyle}>
                 <Animated.Image
                     source={source}
-                    style={[styles.image, { width }, animatedStyle]}
+                    style={[imageStaticStyle, animatedStyle]}
                     resizeMode={resizeMode}
                 />
 
@@ -131,6 +134,8 @@ const ZoomableImage = ({ source, resizeMode = 'contain' }: ZoomableImageProps) =
                         style={[styles.resetButton, isTablet && styles.resetButtonTablet]}
                         onPress={handleResetPress}
                         activeOpacity={0.8}
+                        accessibilityRole="button"
+                        accessibilityLabel="Reset zoom level"
                     >
                         <View style={styles.closeIcon}>
                             <View style={[styles.closeLine, isTablet && styles.closeLineTablet]} />

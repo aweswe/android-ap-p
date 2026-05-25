@@ -50,6 +50,8 @@ const ReferenceModal = ({ visible, onClose, data }: ReferenceModalProps) => {
                         style={[styles.closeButton, isTablet && styles.closeButtonTablet]}
                         onPress={onClose}
                         activeOpacity={0.8}
+                        accessibilityRole="button"
+                        accessibilityLabel="Close reference modal"
                     >
                         <Text style={[styles.closeIcon, isTablet && styles.closeIconTablet]}>✕</Text>
                     </TouchableOpacity>

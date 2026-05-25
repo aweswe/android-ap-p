@@ -53,11 +53,11 @@ const GalleryScreen = ({ route }: GalleryScreenProps) => {
 
     const currentImage = images[currentIndex];
 
-    const renderItem = ({ item }: { item: ImageItem }) => (
+    const renderItem = useCallback(({ item }: { item: ImageItem }) => (
         <View style={{ width, height }}>
             <ZoomableImage source={item.source} resizeMode="contain" />
         </View>
-    );
+    ), [width, height]);
 
     return (
         <View style={styles.container}>
@@ -92,15 +92,17 @@ const GalleryScreen = ({ route }: GalleryScreenProps) => {
             </View>
 
             {/* Floating REF Button - Bottom Right */}
-            {categoryId !== '1' && (
+            {currentImage?.refText ? (
                 <TouchableOpacity
                     style={styles.floatingRefButton}
                     onPress={() => setModalVisible(true)}
                     activeOpacity={0.8}
+                    accessibilityRole="button"
+                    accessibilityLabel="View references"
                 >
                     <Text style={styles.floatingRefText}>REF</Text>
                 </TouchableOpacity>
-            )}
+            ) : null}
 
             {/* Reference Modal */}
             <ReferenceModal
