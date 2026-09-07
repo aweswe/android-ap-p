@@ -18,7 +18,11 @@ export const CATEGORIES = [
     { id: '14', code: 'GRO PEAD', name: 'Groviva Gold' },
     { id: '15', code: 'VIVA GYN', name: 'Vivamom' },
     { id: '16', code: 'VIVASF GYN', name: 'Vivamom SF' },
-    { id: '17', code: 'NUTRA', name: 'Nutramil' },
+    { id: '17', code: 'NUTRA 1', name: 'Nutra 1' },
+    { id: '18', code: 'NUTRA', name: 'Nutramil' },
+    { id: '19', code: 'NUTRA PR', name: 'Nutra PR' },
+    { id: '20', code: 'VID ONCO', name: 'Vidavance ONCO' },
+    { id: '21', code: 'GROV ONCO', name: 'Groviva ONCO' },
 ];
 
 export const IMAGES = LOCAL_IMAGES;

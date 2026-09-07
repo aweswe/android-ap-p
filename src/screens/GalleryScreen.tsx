@@ -1,4 +1,4 @@
-import React, { useState, useCallback, useRef } from 'react';
+import React, { useState, useCallback, useRef, useEffect } from 'react';
 import {
     View,
     Text,
@@ -8,7 +8,7 @@ import {
     StatusBar,
     useWindowDimensions,
 } from 'react-native';
-import { RouteProp } from '@react-navigation/native';
+import { RouteProp, useFocusEffect } from '@react-navigation/native';
 import ZoomableImage from '../components/ZoomableImage';
 import ReferenceModal from '../components/ReferenceModal';
 import { CATEGORIES, IMAGES } from '../data/content';
@@ -40,6 +40,35 @@ const GalleryScreen = ({ route }: GalleryScreenProps) => {
     const [currentIndex, setCurrentIndex] = useState(0);
     const [modalVisible, setModalVisible] = useState(false);
     const flatListRef = useRef<FlatList>(null);
+
+    // Auto-reset to first image (index 0) when switching back or entering this category
+    useFocusEffect(
+        useCallback(() => {
+            setCurrentIndex(0);
+            setModalVisible(false);
+            if (flatListRef.current) {
+                try {
+                    flatListRef.current.scrollToOffset({ offset: 0, animated: false });
+                } catch (e) {}
+            }
+            const timer = setTimeout(() => {
+                try {
+                    flatListRef.current?.scrollToOffset({ offset: 0, animated: false });
+                } catch (e) {}
+            }, 50);
+            return () => clearTimeout(timer);
+        }, [])
+    );
+
+    useEffect(() => {
+        setCurrentIndex(0);
+        setModalVisible(false);
+        if (flatListRef.current) {
+            try {
+                flatListRef.current.scrollToOffset({ offset: 0, animated: false });
+            } catch (e) {}
+        }
+    }, [categoryId]);
 
     const onViewableItemsChanged = useCallback(({ viewableItems }: any) => {
         if (viewableItems.length > 0) {
@@ -92,7 +121,7 @@ const GalleryScreen = ({ route }: GalleryScreenProps) => {
             </View>
 
             {/* Floating REF Button - Bottom Right */}
-            {categoryId !== '1' && (
+            {categoryId !== '1' && Boolean(currentImage?.refText) && (
                 <TouchableOpacity
                     style={styles.floatingRefButton}
                     onPress={() => setModalVisible(true)}
